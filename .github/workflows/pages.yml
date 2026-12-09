@@ -32,6 +32,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          PAGES_BASE: /${{ github.event.repository.name }}/
 
       - name: Add SPA fallback
         run: cp apps/web/dist/index.html apps/web/dist/404.html
