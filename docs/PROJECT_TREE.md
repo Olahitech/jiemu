@@ -17,7 +17,7 @@ jiemu/
 │     └─ ci.yml
 ├─ .gitignore
 ├─ .nvmrc
-├─ user-data/                # 个人导出与素材，Git 忽略（仅 README.md 跟踪）
+├─ user-data/                # 个人导出与素材，Git 忽略（仅 README.md/.gitkeep 跟踪）
 ├─ package.json
 ├─ package-lock.json
 ├─ playwright.config.ts

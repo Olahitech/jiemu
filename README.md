@@ -160,7 +160,7 @@ npm run dev -w @jiemu/web -- --port 5174
 jiemu/
 ├─ .github/
 │  └─ workflows/ci.yml          # typecheck / test / build / Playwright
-├─ user-data/                    # 个人导出与素材，Git 忽略（仅 README 跟踪）
+├─ user-data/                    # 个人导出与素材，Git 忽略（仅 README/.gitkeep 跟踪）
 ├─ apps/
 │  └─ web/                       # React 单页应用
 │     ├─ public/favicon.svg
@@ -269,7 +269,7 @@ jiemu/
 
 本地用户数据目录：
 
-- `user-data/`：导出的 `.jiemu.json`、图片素材和备份的约定目录，整个目录被 Git 忽略，只有 `README.md` 会被跟踪。
+- `user-data/`：导出的 `.jiemu.json`、图片素材和备份的约定目录，除 `README.md` 与 `.gitkeep` 占位文件外全部被 Git 忽略。
 - 任意 `*.jiemu.json` 都不会被提交；重要项目请自行导出并备份到仓库外。
 
 项目文件格式（节选）：

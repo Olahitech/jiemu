@@ -373,7 +373,7 @@ v0.1 的目标是验证“无限画布 + 镜头叙事”是否成立，不应先
 ### 决策
 
 - 新增 `user-data/` 作为个人导出、图片素材与备份的约定目录。
-- `.gitignore` 忽略 `user-data/*` 与任意 `*.jiemu.json`；仅 `user-data/README.md` 被跟踪，用于说明目录用途。
+- `.gitignore` 忽略 `user-data/*` 与任意 `*.jiemu.json`；仅 `user-data/README.md` 和目录占位 `.gitkeep` 被跟踪，用于说明目录用途。
 - 应用运行时仍以 IndexedDB 为准，不直接读写 `user-data/`；该目录只承载手动导出与素材。
 
 ### 后果
