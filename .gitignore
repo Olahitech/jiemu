@@ -1,0 +1,24 @@
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json
+.idea/
+playwright-report/
+test-results/
+blob-report/
+.run/
+
+# Local user data: personal materials and exported projects never go to Git.
+/user-data/*
+!/user-data/README.md
+*.jiemu.json

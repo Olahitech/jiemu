@@ -1,0 +1,50 @@
+:root {
+  --font-sans: "Inter", "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --font-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", "Songti SC",
+    "Noto Serif SC", Georgia, serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --ink-950: #0b0c10;
+  --ink-900: #101117;
+  --ink-850: #15161e;
+  --ink-800: #1b1c26;
+  --ink-750: #20212d;
+  --ink-700: #292a37;
+  --ink-600: #383a49;
+  --ink-500: #50525f;
+
+  --text: #f4f0e7;
+  --text-soft: #cfc9bd;
+  --text-muted: #9b978d;
+  --text-dim: #6f6c65;
+
+  --paper: #f7f2e8;
+  --paper-deep: #ece5d8;
+  --paper-line: #ddd3c2;
+  --paper-ink: #1b1712;
+  --paper-muted: #6b6357;
+
+  --coral: #ff6b45;
+  --coral-strong: #ff4d2e;
+  --coral-soft: rgba(255, 107, 69, 0.14);
+  --coral-line: rgba(255, 107, 69, 0.38);
+  --lime: #c7f36b;
+  --green: #6fbf8d;
+  --red: #ff6b6b;
+
+  --chrome-line: rgba(255, 255, 255, 0.075);
+  --chrome-line-strong: rgba(255, 255, 255, 0.14);
+  --chrome-raise: rgba(255, 255, 255, 0.045);
+
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+
+  --shadow-panel: 0 24px 80px rgba(0, 0, 0, 0.42);
+  --shadow-card: 0 20px 60px rgba(37, 28, 18, 0.12);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --header-h: 58px;
+}

@@ -1,0 +1,37 @@
+{
+  "name": "jiemu",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Jiemu (解幕) — the thinking canvas for programmers, not a PPT maker.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @jiemu/web",
+    "build": "npm run build -w @jiemu/web",
+    "preview": "npm run preview -w @jiemu/web",
+    "test": "npm run test -w @jiemu/core",
+    "test:watch": "npm run test:watch -w @jiemu/core",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "typecheck": "npm run typecheck -w @jiemu/core && npm run typecheck -w @jiemu/web"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "overrides": {
+    "vite": "7.3.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "vite": "7.3.8"
+  },
+  "keywords": [
+    "presentation",
+    "infinite-canvas",
+    "prezi",
+    "react",
+    "typescript"
+  ]
+}
