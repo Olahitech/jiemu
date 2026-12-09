@@ -21,4 +21,13 @@ blob-report/
 # Local user data: personal materials and exported projects never go to Git.
 /user-data/*
 !/user-data/README.md
+!/user-data/projects/
+!/user-data/assets/
+!/user-data/backups/
+/user-data/projects/*
+!/user-data/projects/.gitkeep
+/user-data/assets/*
+!/user-data/assets/.gitkeep
+/user-data/backups/*
+!/user-data/backups/.gitkeep
 *.jiemu.json

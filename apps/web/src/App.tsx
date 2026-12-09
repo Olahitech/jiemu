@@ -5,8 +5,10 @@ import { HomePage } from '@/features/home/HomePage';
 import { PresenterPage } from '@/features/presenter/PresenterPage';
 
 export function App() {
+  const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/editor/:projectId" element={<EditorPage />} />

@@ -1,5 +1,7 @@
 # 解幕 Jiemu
 
+[![License: FSL-1.1-ALv2](https://img.shields.io/badge/license-FSL--1.1--ALv2-blue.svg)](LICENSE)
+
 **程序员的思维画布，不做 PPT。**
 
 解幕（Jiemu）是程序员的思维画布，不是 PPT 制作器。内容不是被切成一张张 16:9 幻灯片，而是铺在同一张可缩放的世界画布上；框架是取景框，路径是镜头顺序，转场是叙事节奏。
@@ -356,6 +358,18 @@ npm run build
 3. **本地优先**：没有网络、没有账号，也能完整创作和演示。
 4. **渐进增强**：先保证内容清晰可读，再叠加动效与空间感。
 5. **可逆编辑**：每一次修改都可以撤销，自动保存不应让人焦虑。
+
+---
+
+## 10. 许可证
+
+本项目采用 [Functional Source License 1.1, ALv2 Future License](https://fsl.software/)（SPDX：`FSL-1.1-ALv2`）。
+
+- 可用于内部使用、非商业教育、非商业研究，以及为授权用户提供专业服务。
+- 不得将本项目用于与解幕构成竞争的商业产品或服务。
+- 每个版本在发布满两年后自动转为 Apache License 2.0。
+
+完整条款见 [LICENSE](LICENSE)。
 
 ---
 

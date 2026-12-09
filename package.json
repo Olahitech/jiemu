@@ -3,6 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "description": "Jiemu (解幕) — the thinking canvas for programmers, not a PPT maker.",
+  "license": "FSL-1.1-ALv2",
   "workspaces": [
     "apps/*",
     "packages/*"
