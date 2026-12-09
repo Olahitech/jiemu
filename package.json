@@ -4,6 +4,14 @@
   "private": true,
   "description": "Jiemu (解幕) — the thinking canvas for programmers, not a PPT maker.",
   "license": "FSL-1.1-ALv2",
+  "homepage": "https://olahitech.github.io/jiemu/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Olahitech/jiemu.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Olahitech/jiemu/issues"
+  },
   "workspaces": [
     "apps/*",
     "packages/*"

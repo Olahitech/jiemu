@@ -483,6 +483,15 @@ export function HomePage() {
           <span>把想法放进展开的画布。</span>
         </div>
         <div className="home-footer__meta">
+          <a
+            className="home-footer__link"
+            href="https://github.com/Olahitech/jiemu"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
+          <span className="home-footer__dot" />
           <span>© 2026 解幕 Jiemu</span>
           <span className="home-footer__dot" />
           <span>本地优先 · 无需账号</span>

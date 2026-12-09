@@ -1,8 +1,12 @@
 # 解幕 Jiemu
 
 [![License: FSL-1.1-ALv2](https://img.shields.io/badge/license-FSL--1.1--ALv2-blue.svg)](LICENSE)
+[![Deploy to GitHub Pages](https://github.com/Olahitech/jiemu/actions/workflows/pages.yml/badge.svg)](https://github.com/Olahitech/jiemu/actions/workflows/pages.yml)
 
 **程序员的思维画布，不做 PPT。**
+
+**在线体验：** https://olahitech.github.io/jiemu/  
+**源码仓库：** https://github.com/Olahitech/jiemu
 
 解幕（Jiemu）是程序员的思维画布，不是 PPT 制作器。内容不是被切成一张张 16:9 幻灯片，而是铺在同一张可缩放的世界画布上；框架是取景框，路径是镜头顺序，转场是叙事节奏。
 
