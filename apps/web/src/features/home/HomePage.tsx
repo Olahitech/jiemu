@@ -22,6 +22,7 @@ import { Modal } from '@/components/ui/Modal';
 import { Toaster } from '@/components/ui/Toaster';
 import { formatDate } from '@/lib/format';
 import { readFileAsText } from '@/lib/dom';
+import { beginPresentation } from '@/lib/orientation';
 import { exportProjectFile } from '@/services/projectFiles';
 import {
   projectRepository,
@@ -441,7 +442,10 @@ export function HomePage() {
                   summary={summary}
                   project={project}
                   onOpen={() => navigate(`/editor/${summary.id}`)}
-                  onPresent={() => navigate(`/present/${summary.id}`)}
+                  onPresent={() => {
+                    beginPresentation();
+                    navigate(`/present/${summary.id}`);
+                  }}
                   onDuplicate={() => handleDuplicate(summary.id)}
                   onExport={() => handleExport(project)}
                   onDelete={() => setDeleteTarget(summary)}

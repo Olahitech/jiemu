@@ -1,6 +1,22 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Loader2, Pencil, Play, RotateCcw, StickyNote, X } from 'lucide-react';
+import {
+  Loader2,
+  Pencil,
+  Play,
+  RotateCcw,
+  RotateCw,
+  Smartphone,
+  StickyNote,
+  X,
+} from 'lucide-react';
 import {
   cameraForPathStop,
   cameraForProject,
@@ -19,6 +35,7 @@ import { PresenterControls } from './PresenterControls';
 import { PresenterStage } from './PresenterStage';
 import { useCameraTween } from './useCameraTween';
 import { useFullscreen } from './useFullscreen';
+import { usePresentationOrientation } from './usePresentationOrientation';
 
 export function PresenterPage() {
   const { projectId = '' } = useParams<{ projectId: string }>();
@@ -70,10 +87,34 @@ export function PresenterPage() {
   const stepRef = useRef(0);
   const overviewRef = useRef(false);
   const { camera, animateTo, setImmediate } = useCameraTween({ x: 0, y: 0, zoom: 1 });
-  const { isFullscreen, toggle: toggleFullscreen } = useFullscreen();
+  const { isFullscreen, toggle: toggleFullscreen, exit: exitFullscreen } = useFullscreen();
+  const orientation = usePresentationOrientation();
+  const swipeRef = useRef<{
+    pointerId: number;
+    x: number;
+    y: number;
+    startedAt: number;
+  } | null>(null);
+  const cleanupTimerRef = useRef<number | null>(null);
 
   stepRef.current = stepIndex;
   overviewRef.current = overview;
+
+  useEffect(() => {
+    // StrictMode mounts effects twice in development. Defer cleanup so the
+    // simulated unmount does not cancel the fullscreen request made by the
+    // presentation entry gesture. A real unmount still releases both.
+    if (cleanupTimerRef.current !== null) {
+      window.clearTimeout(cleanupTimerRef.current);
+      cleanupTimerRef.current = null;
+    }
+    return () => {
+      cleanupTimerRef.current = window.setTimeout(() => {
+        cleanupTimerRef.current = null;
+        void exitFullscreen();
+      }, 0);
+    };
+  }, [exitFullscreen]);
 
   useEffect(() => {
     if (loading) return;
@@ -182,8 +223,64 @@ export function PresenterPage() {
     goToStep(0);
   }, [goToStep]);
   const exit = useCallback(() => {
+    // Leaving the presenter should never strand the editor in a locked
+    // landscape fullscreen session.
+    void exitFullscreen();
     navigate(`/editor/${projectId}`);
-  }, [navigate, projectId]);
+  }, [exitFullscreen, navigate, projectId]);
+
+  const onStagePointerDown = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse' || !event.isPrimary) return;
+    const target = event.target as Element;
+    if (
+      target.closest(
+        'button, a, input, textarea, select, [data-hud], .presenter-overview, .presenter-end, .presenter-notes, .presenter-rotate',
+      )
+    ) {
+      return;
+    }
+    swipeRef.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      startedAt: performance.now(),
+    };
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Pointer capture is best-effort; the gesture still works in-place.
+    }
+  }, []);
+
+  const onStagePointerUp = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      const start = swipeRef.current;
+      if (!start || start.pointerId !== event.pointerId) return;
+      swipeRef.current = null;
+      try {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      } catch {
+        // The browser may have released it already.
+      }
+
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
+      if (
+        performance.now() - start.startedAt > 1500 ||
+        Math.abs(dx) < 44 ||
+        Math.abs(dx) < Math.abs(dy) * 1.2
+      ) {
+        return;
+      }
+      if (dx < 0) next();
+      else prev();
+    },
+    [next, prev],
+  );
+
+  const onStagePointerCancel = useCallback(() => {
+    swipeRef.current = null;
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -279,7 +376,7 @@ export function PresenterPage() {
         <Logo size={34} tone="dark" />
         <h1>这个演示还没有镜头</h1>
         <p>先回到编辑器，创建一个框架并加入路径，就可以开始演示。</p>
-        <Button variant="primary" onClick={() => navigate(`/editor/${project.id}`)}>
+        <Button variant="primary" onClick={exit}>
           回到编辑器
         </Button>
       </div>
@@ -292,7 +389,13 @@ export function PresenterPage() {
   const current = sequence[Math.min(stepIndex, sequence.length - 1)]!;
 
   return (
-    <div className="presenter" ref={rootRef}>
+    <div
+      className="presenter"
+      ref={rootRef}
+      onPointerDown={onStagePointerDown}
+      onPointerUp={onStagePointerUp}
+      onPointerCancel={onStagePointerCancel}
+    >
       {viewport.width > 0 ? (
         <PresenterStage project={project} camera={camera} viewport={viewport} />
       ) : null}
@@ -301,6 +404,58 @@ export function PresenterPage() {
         <Logo size={18} showWordmark={false} />
         <span>{project.title.trim() || '未命名演示'}</span>
       </div>
+
+      {orientation.showPrompt ? (
+        <div
+          className="presenter-rotate"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="presenter-rotate-title"
+        >
+          <div className="presenter-rotate__card">
+            <span className="presenter-rotate__device" aria-hidden="true">
+              <Smartphone size={32} />
+            </span>
+            <span className="presenter-rotate__eyebrow">LANDSCAPE</span>
+            <h2 id="presenter-rotate-title">把手机横过来</h2>
+            <p>
+              {orientation.lockFailed
+                ? '浏览器没有允许自动旋转，请手动把手机横屏。'
+                : '横屏能获得更大的演示舞台。'}
+              {!orientation.lockSupported
+                ? ' 当前浏览器不支持网页锁定屏幕方向，请手动旋转手机。'
+                : ''}
+            </p>
+            <div className="presenter-rotate__actions">
+              {orientation.lockSupported ? (
+                <Button
+                  variant="primary"
+                  leadingIcon={<RotateCw size={16} />}
+                  onClick={() => void orientation.requestLandscape()}
+                >
+                  自动横屏
+                </Button>
+              ) : null}
+              <Button variant="ghost" onClick={orientation.dismiss}>
+                继续竖屏观看
+              </Button>
+            </div>
+            <span className="presenter-rotate__hint">横屏后可用左右滑动切换镜头</span>
+          </div>
+        </div>
+      ) : null}
+
+      {orientation.showRotateButton ? (
+        <button
+          type="button"
+          className="presenter-rotate-button"
+          onClick={orientation.reopen}
+          aria-label="横屏观看"
+        >
+          <Smartphone size={14} />
+          <span>横屏</span>
+        </button>
+      ) : null}
 
       <div className="presenter__hint">
         <Kbd>→</Kbd>
@@ -406,7 +561,7 @@ export function PresenterPage() {
               <Button
                 variant="ghost"
                 leadingIcon={<Pencil size={15} />}
-                onClick={() => navigate(`/editor/${project.id}`)}
+                onClick={exit}
               >
                 回到编辑器
               </Button>

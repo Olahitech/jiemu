@@ -105,13 +105,15 @@ jiemu/
 │        │     ├─ PresenterPage.tsx
 │        │     ├─ PresenterStage.tsx
 │        │     ├─ useCameraTween.ts
-│        │     └─ useFullscreen.ts
+│        │     ├─ useFullscreen.ts
+│        │     └─ usePresentationOrientation.ts
 │        ├─ lib/
 │        │  ├─ cameraStyle.ts
 │        │  ├─ cn.ts
 │        │  ├─ color.ts
 │        │  ├─ dom.ts
-│        │  └─ format.ts
+│        │  ├─ format.ts
+│        │  └─ orientation.ts
 │        ├─ services/
 │        │  ├─ projectDb.ts
 │        │  ├─ projectFiles.ts
@@ -156,7 +158,8 @@ jiemu/
 │           └─ validate.test.ts
 ├─ tests/
 │  └─ e2e/
-│     └─ editor.spec.ts
+│     ├─ editor.spec.ts
+│     └─ mobile.spec.ts
 └─ docs/
    ├─ ARCHITECTURE.md
    ├─ BACKEND_PLAN.md
@@ -185,6 +188,7 @@ jiemu/
 | `playwright.config.ts` | e2e 构建/预览、浏览器选择、CI 重试与报告 |
 | `.github/workflows/ci.yml` | 干净环境 `npm ci` → typecheck → test → build → Playwright |
 | `tests/e2e/editor.spec.ts` | 浏览器冒烟：多选、对齐、图层、框选、文本增强、图片焦点、框架裁剪、间距输入、小地图、窄屏、对象镜头与脑图创建/编辑/演示/持久化 |
+| `tests/e2e/mobile.spec.ts` | 手机演示：自动横屏请求、旋转失败兜底、继续竖屏、滑动切换与视口旋转恢复 |
 | `README.md` | 产品说明、快速开始、功能基线、命令、文档索引 |
 
 根脚本：
@@ -317,11 +321,12 @@ Inspector：
 
 | 文件 | 职责 |
 | --- | --- |
-| `PresenterPage.tsx` | 演示状态机：站点、结束、概览、备注浮层、键盘、全屏、进度、URL 标题 |
+| `PresenterPage.tsx` | 演示状态机：站点、结束、概览、备注浮层、键盘、触摸滑动、全屏、横屏引导、进度、URL 标题 |
 | `PresenterStage.tsx` | 只读世界层、框架与对象渲染、相机 transform |
 | `PresenterControls.tsx` | 退出、上一站/下一站、概览、全屏、计数 |
 | `useCameraTween.ts` | rAF 相机补间、立即定位、卸载取消 |
-| `useFullscreen.ts` | 全屏 API 封装与状态同步 |
+| `useFullscreen.ts` | 全屏 API 封装、状态同步、进入时尝试横屏锁定、退出时解锁 |
+| `usePresentationOrientation.ts` | 竖屏状态、自动横屏失败提示、继续竖屏与悬浮横屏入口 |
 
 ### 3.8 lib
 
@@ -332,6 +337,7 @@ Inspector：
 | `color.ts` | 颜色亮度、浅色判断、十六进制校验与取色器转换 |
 | `dom.ts` | 输入目标判断、文件读取、图片尺寸、文本下载 |
 | `format.ts` | 相对时间、日期、缩放百分比、截断、框架数量 |
+| `orientation.ts` | 触摸/竖屏检测、全屏与 Screen Orientation 锁定、演示入口手势预请求 |
 
 ### 3.9 services
 

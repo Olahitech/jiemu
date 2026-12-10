@@ -4,6 +4,7 @@ import { FileQuestion, Loader2 } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
 import { Button } from '@/components/ui/Button';
 import { Toaster } from '@/components/ui/Toaster';
+import { beginPresentation } from '@/lib/orientation';
 import { projectRepository } from '@/services/projectRepository';
 import { useEditorStore } from '@/store/editorStore';
 import { useUIStore } from '@/store/uiStore';
@@ -77,6 +78,9 @@ export function EditorPage() {
 
   const handlePresent = useCallback(() => {
     if (!projectId) return;
+    // Fullscreen and orientation locking need the user gesture, so start them
+    // before the asynchronous save flush.
+    beginPresentation();
     void (async () => {
       // IndexedDB saves are asynchronous. Flush the pending 700 ms autosave
       // before the presenter reads the project back from storage.
